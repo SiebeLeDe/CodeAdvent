@@ -50,7 +50,7 @@ def main():
     sequence = read_sequence(parent_dir / sequence_type.value)
     sorted_ids = sort_sequence_based_on_frequency(sequence)
     multiplied_top_three_test = get_top_three_multiplied(sorted_ids)
-    print("Multiplied Top Three Test Sequence:", multiplied_top_three_test)
+    print("Multiplied Top Three Test Sequence:", multiplied_top_three_test)  # 208811148
 
     # =============================================
     # Part two: multiply the three least common IDs
@@ -58,7 +58,7 @@ def main():
 
     sorted_ids_least_common = sort_sequence_based_on_frequency(sequence, reverse=False)
     multiplied_bottom_three_test = get_top_three_multiplied(sorted_ids_least_common)
-    print("Multiplied Bottom Three Test Sequence:", multiplied_bottom_three_test)
+    print("Multiplied Bottom Three Test Sequence:", multiplied_bottom_three_test)  # 36672000
 
 
 if __name__ == "__main__":
