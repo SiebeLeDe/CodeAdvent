@@ -1,5 +1,6 @@
 import pathlib as pl
 from dataclasses import dataclass, field
+from enum import Enum
 
 
 test_cases_part_1 = {
@@ -88,7 +89,7 @@ class Forest:
         """
         ret_dict: dict[int, list[tuple[int, int]]] = {}
         for tree in self.trees:
-            if tree[0] not in self.trees:
+            if tree[0] not in ret_dict:
                 ret_dict[tree[0]] = []
             ret_dict[tree[0]].append(tree)
 
@@ -100,12 +101,14 @@ class Forest:
         """
         sorted_trees = self.sort_trees_by_row
         n_squares = 0
-        for trees in sorted_trees.values():
-            for i, row_tree in enumerate(trees):
-                for pair_tree in trees[i:]:
-                    distance = pair_tree[0] - row_tree[0]
-
-                    if (row_tree[0], row_tree[1] + distance) in self.trees and (pair_tree[0], pair_tree[1] - distance) in self.trees:
+        for row_trees in sorted_trees.values():
+            for i in range(len(row_trees)):
+                for j in range(i + 1, len(row_trees)):
+                    first_tree = row_trees[i]
+                    second_tree = row_trees[j]
+                    distance = second_tree[1] - first_tree[1]
+                    if third_three := (first_tree[0], first_tree[1] + distance) in self.trees and (second_tree[0], second_tree[1] + distance) in self.trees:
+                        print(first_tree, second_tree, third_three)
                         n_squares += 1
 
         return n_squares
