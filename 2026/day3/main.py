@@ -5,6 +5,80 @@ from enum import Enum
 
 test_cases_part_1 = {
     """
+    #...#
+    .....
+    .....
+    .....
+    #...#
+    """: 1,
+    """
+    .#..#
+    .....
+    .....
+    .#..#
+    .....
+    """: 1,
+    """
+    .....
+    .....
+    .##..
+    .##..
+    .....
+    """: 1,
+    """
+    #.###
+    .##.#
+    ##.##
+    .#.#.
+    .##.#
+    """: 1,
+    """
+    #..#
+    .##.
+    .##.
+    #..#
+    """: 2,
+    """
+    #...#
+    .....
+    ..#.#
+    .....
+    #.#.#
+    """: 2,
+    """
+    #...#..
+    .......
+    ..#...#
+    .......
+    #...#..
+    .......
+    ..#...#
+    """: 2,
+    """
+    .##..
+    .##.#
+    .....
+    #.##.
+    ..##.
+    """: 2,
+    """
+    #.#.#
+    .....
+    #.#.#
+    .....
+    #.#.#
+    """: 5,
+    """
+    #####
+    #####
+    #####
+    #####
+    #####
+    """: 30,
+}
+
+test_cases_part_2: dict[str, int] = {
+    """
 #...#
 .....
 .....
@@ -12,69 +86,62 @@ test_cases_part_1 = {
 #...#
 """: 1,
     """
-.#..#
+.#...
+....#
 .....
-.....
-.#..#
-.....
+#....
+...#.
 """: 1,
     """
+..#..
 .....
+#...#
 .....
-.##..
-.##..
-.....
+..#..
 """: 1,
+    """
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+""": 1,
+    """
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+""": 6,
+    """
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+""": 6,
     """
 #.###
 .##.#
 ##.##
 .#.#.
 .##.#
-""": 1,
-    """
-#..#
-.##.
-.##.
-#..#
-""": 2,
-    """
-#...#
-.....
-..#.#
-.....
-#.#.#
-""": 2,
-    """
-#...#..
-.......
-..#...#
-.......
-#...#..
-.......
-..#...#
-""": 2,
-    """
-.##..
-.##.#
-.....
-#.##.
-..##.
-""": 2,
-    """
-#.#.#
-.....
-#.#.#
-.....
-#.#.#
 """: 5,
     """
-#####
-#####
-#####
-#####
-#####
-""": 30,
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+""": 196,
 }
 
 
@@ -83,7 +150,7 @@ class Forest:
     trees: list[tuple[int, int]] = field(default_factory=list)  # each tree is described by an x, y position given by the index
 
     @property
-    def sort_trees_by_row(self) -> dict[int, list[tuple[int, int]]]:
+    def grouped_trees_by_row(self) -> dict[int, list[tuple[int, int]]]:
         """
         xxx
         """
@@ -95,11 +162,11 @@ class Forest:
 
         return ret_dict
 
-    def get_squares_with_trees(self) -> int:
+    def get_squares_with_trees(self, allow_for_rotated_squares: bool = False) -> int:
         """
         Returns a list of all the squares that contain trees
         """
-        sorted_trees = self.sort_trees_by_row
+        sorted_trees = self.grouped_trees_by_row
         n_squares = 0
         for row_trees in sorted_trees.values():
             for i in range(len(row_trees)):
@@ -107,8 +174,12 @@ class Forest:
                     first_tree = row_trees[i]
                     second_tree = row_trees[j]
                     distance = second_tree[1] - first_tree[1]
-                    if third_three := (first_tree[0], first_tree[1] + distance) in self.trees and (second_tree[0], second_tree[1] + distance) in self.trees:
-                        print(first_tree, second_tree, third_three)
+                    # print(f"\n{i},{j}")
+                    # print(first_tree)
+                    # print(second_tree)
+                    # print((first_tree[0] + distance, first_tree[1]), (first_tree[0] + distance, first_tree[1]) in self.trees)
+                    # print((second_tree[0] + distance, second_tree[1]), (second_tree[0] + distance, second_tree[1]) in self.trees)
+                    if (first_tree[0] + distance, first_tree[1]) in self.trees and (second_tree[0] + distance, second_tree[1]) in self.trees:
                         n_squares += 1
 
         return n_squares
@@ -140,6 +211,7 @@ def convert_input_str_to_forest(input: str) -> Forest:
     trees = []
 
     for i, line in enumerate(lines):
+        line = line.strip()  # This is to fix indented line such as given in the examples
         for j, char in enumerate(line):
             if char == "#":
                 trees.append((i, j))
@@ -163,8 +235,13 @@ def main():
     for test_case, expected in test_cases_part_1.items():
         forest = convert_input_str_to_forest(test_case)
         # print(forest.trees)
-        # print(forest.sort_trees_by_row)
+        # print(forest.grouped_trees_by_row)
         print(f"got {forest.get_squares_with_trees()}, {expected=}")
+
+    file_content = read_input_file(parent_dir / run_type.value)
+    forest = convert_input_str_to_forest(file_content)
+    n_squares = forest.get_squares_with_trees()
+    print(n_squares)
 
     # =============================================
     # Part two: xxx
