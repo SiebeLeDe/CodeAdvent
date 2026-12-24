@@ -1,6 +1,6 @@
-import pathlib as pl
 from dataclasses import dataclass, field
 from enum import Enum
+import pathlib as pl
 
 
 test_cases_part_1 = {
@@ -174,18 +174,10 @@ class Forest:
                     first_tree = row_trees[i]
                     second_tree = row_trees[j]
                     distance = second_tree[1] - first_tree[1]
-                    # print(f"\n{i},{j}")
-                    # print(first_tree)
-                    # print(second_tree)
-                    # print((first_tree[0] + distance, first_tree[1]), (first_tree[0] + distance, first_tree[1]) in self.trees)
-                    # print((second_tree[0] + distance, second_tree[1]), (second_tree[0] + distance, second_tree[1]) in self.trees)
                     if (first_tree[0] + distance, first_tree[1]) in self.trees and (second_tree[0] + distance, second_tree[1]) in self.trees:
                         n_squares += 1
 
         return n_squares
-
-    def __contains__(self, item: tuple[int, int]) -> bool:
-        return item in self.trees
 
 
 def read_input_file(input_file: pl.Path) -> str:
