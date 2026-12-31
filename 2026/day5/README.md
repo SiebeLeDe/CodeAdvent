@@ -1,4 +1,3 @@
-
 ## --- Day 5: Rhythmic Factory ---
 
 You exit the mountain pass and turn the corner to arrive at some kind of large manufacturing facility. Although the facility produces a vast assortment of useful components, what you're here for today is multiple large tanks of *magic smoke*.
@@ -15,7 +14,7 @@ The screen initially displays the value `0`. The available buttons (your puzzle 
 * `<em>[*A]</em>`: When pressed, multiplies the displayed value by `A`. If the screen currently shows `0`, pushing `[*11]` once would leave the value as `0`; if the screen currently shows `123`, pushing `[*11]` would change the value to `1353`.
 * `<em>[/A]</em>`: When pressed, divides the displayed value by `A`, rounded down. If the screen currently shows `118`, pushing `[/7]` would change the value to `16`; pushing `[/7]` again would change the value to `2`.
 * `<em>[A->B]</em>`: When pressed, replaces all instances of `A` in the displayed value with `B`. If the screen currently shows `101`, pushing `[1->8]` would change the value to `808`. If the screen currently shows `0`, pushing `[0->8]` would change the value to `8`.
-* `<em>[oct]</em>`: When pressed, replaces the displayed value with the digits of its [octal](https://en.wikipedia.org/wiki/Octal) representation. If the screen currently shows `123`, pushing `[oct]` would change the value to `173`; pushing `[oct]` a second time would change the value to `255`.
+* `<em>[oct]</em>`: When pressed, replaces the displayed value with the digits of its [octal](https://en.wikipedia.org/wiki/Octal) representation. If the screen xcurrently shows `123`, pushing `[oct]` would change the value to `173`; pushing `[oct]` a second time would change the value to `255`.
 * `<em>[bksp]</em>`: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes `0` instead.) If the screen currently shows `26`, pushing `[bksp]` would change the value to `2`; pushing `[bksp]` a second time would change the value to `0`, and pushing `[bksp]` again would leave the value as `0`.
 
 Rather than call you every time they want to cook something in the microwave, the Elves would like to know *every number that they can reach with at most three button presses* (starting from the screen displaying `0`).
